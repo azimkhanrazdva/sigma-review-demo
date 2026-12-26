@@ -1,0 +1,13 @@
+title: Certutil downloads from the web
+id: 5c1f0a52-6a0e-4a55-9a0e-0f3b4c7d1e03
+level: medium
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: '\certutil.exe'
+    CommandLine|contains|all:
+      - 'urlcache'
+      - 'http'
+  condition: selection
