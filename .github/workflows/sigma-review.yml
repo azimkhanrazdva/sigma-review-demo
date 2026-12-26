@@ -1,0 +1,21 @@
+name: Sigma review
+on:
+  pull_request:
+    paths: ["rules/**"]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: azimkhanrazdva/sigma-review@main
+        with:
+          rules: rules
+          comment: true
