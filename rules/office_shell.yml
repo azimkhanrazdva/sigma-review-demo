@@ -8,8 +8,9 @@ detection:
   selection:
     ParentImage|endswith:
       - '\winword.exe'
-      - '\excel.exe'
     Image|endswith:
       - '\cmd.exe'
       - '\powershell.exe'
-  condition: selection
+  filter_updater:
+    CommandLine|contains: 'ContosoUpdater'
+  condition: selection and not filter_updater
